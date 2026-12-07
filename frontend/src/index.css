@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette inspirée de GanttProject : barre gris anthracite, accent jaune, contenu clair. */
+:root {
+  --bg: 244 244 241; --surface: 255 255 255; --surface2: 238 238 234; --line: 221 221 214;
+  --ink: 51 51 51; --muted: 112 112 106;
+  --bar: 64 64 64; --bar-ink: 240 240 240;
+  --accent: 255 201 38; --accent-ink: 51 51 51;
+  --danger: 196 69 45; --warn: 214 128 10; --ok: 42 134 84; --info: 50 118 178;
+  color-scheme: light;
+}
+.dark {
+  --bg: 31 31 31; --surface: 44 44 44; --surface2: 56 56 56; --line: 76 76 76;
+  --ink: 236 236 231; --muted: 168 168 162;
+  --bar: 22 22 22; --bar-ink: 236 236 231;
+  --accent: 255 201 38; --accent-ink: 38 38 38;
+  --danger: 228 100 76; --warn: 240 165 50; --ok: 80 190 130; --info: 110 168 224;
+  color-scheme: dark;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply rounded-lg border border-line bg-surface; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-onaccent hover:brightness-95; }
+  .btn-dark { @apply btn bg-bar text-barink hover:brightness-125; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:bg-surface2; }
+  .btn-danger { @apply btn bg-danger text-white hover:brightness-95; }
+  .input { @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 disabled:opacity-60; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .th { @apply whitespace-nowrap bg-surface2 px-3 py-2 text-left text-xs font-semibold text-muted; }
+  .td { @apply border-t border-line px-3 py-2.5 text-sm; }
+  .glass { @apply rounded-2xl border border-white/70 bg-white/60 shadow-[0_10px_30px_rgba(120,100,20,0.12)] backdrop-blur-md; }
+  .page-title { @apply border-b border-accent pb-1 text-3xl font-semibold; }
+}
+
+.dark .glass { background: rgba(62,62,62,.55); border-color: rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+/* ---------- Pages d'authentification (style « verre doux ») ---------- */
+.auth-bg {
+  position: relative; min-height: 100%; overflow: hidden;
+  background: linear-gradient(160deg, #fbf7e8 0%, #f1f0ea 45%, #e4e4de 100%);
+}
+.dark .auth-bg { background: linear-gradient(160deg, #323232 0%, #262626 50%, #1b1b1b 100%); }
+.auth-blob { position: absolute; border-radius: 9999px; pointer-events: none;
+  background: linear-gradient(145deg, rgba(255,201,38,.35), rgba(255,255,255,.15));
+  box-shadow: inset 0 0 0 10px rgba(255,201,38,.22), inset 0 0 40px rgba(255,255,255,.5); }
+.dark .auth-blob { background: linear-gradient(145deg, rgba(255,201,38,.16), rgba(255,255,255,.03));
+  box-shadow: inset 0 0 0 10px rgba(255,201,38,.12), inset 0 0 40px rgba(0,0,0,.35); }
+.auth-tile {
+  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(246,243,230,.75));
+  box-shadow: 0 18px 40px rgba(120,100,20,.18), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 10px rgba(255,201,38,.2);
+  border: 1px solid rgba(255,255,255,.8);
+}
+.dark .auth-tile { background: linear-gradient(145deg, rgba(70,70,70,.9), rgba(40,40,40,.85));
+  box-shadow: 0 18px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.08); }
+.neo-field {
+  display: flex; align-items: center; gap: .75rem; border-radius: 1.25rem; padding: 0 1rem; height: 3.6rem;
+  background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 8px 20px rgba(120,100,20,.1), inset 0 2px 5px rgba(120,100,20,.07);
+}
+.neo-field:focus-within { box-shadow: 0 0 0 3px rgba(255,201,38,.55), 0 8px 20px rgba(120,100,20,.1); }
+.dark .neo-field { background: rgba(58,58,58,.85); border-color: rgba(255,255,255,.07); box-shadow: 0 8px 20px rgba(0,0,0,.35), inset 0 2px 6px rgba(0,0,0,.35); }
+.neo-field input, .neo-field select { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 1rem; color: rgb(var(--ink)); height: 100%; }
+.neo-field input::placeholder { color: rgb(var(--muted)); }
+.neo-btn {
+  display: flex; align-items: center; justify-content: center; position: relative; width: 100%; height: 3.6rem; border-radius: 9999px;
+  font-weight: 700; font-size: 1.1rem; color: #333; background: linear-gradient(180deg, #ffd958 0%, #ffc926 55%, #f2b400 100%);
+  box-shadow: 0 12px 26px rgba(242,180,0,.45), inset 0 2px 0 rgba(255,255,255,.55);
+  transition: transform .15s, filter .15s;
+}
+.neo-btn:hover { filter: brightness(1.04); }
+.neo-btn:active { transform: translateY(1px); }
+.neo-btn:disabled { opacity: .6; cursor: not-allowed; }
+.neo-btn .neo-arrow { position: absolute; right: .55rem; height: 2.5rem; width: 2.5rem; border-radius: 9999px; background: rgba(51,51,51,.85); color: #ffc926; display: grid; place-items: center; }
+.neo-round { display: grid; place-items: center; height: 2.8rem; width: 2.8rem; border-radius: 1rem; color: rgb(var(--ink));
+  background: rgba(255,255,255,.75); box-shadow: 0 8px 18px rgba(120,100,20,.18), inset 0 1px 0 #fff; }
+.dark .neo-round { background: rgba(62,62,62,.9); box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+
+/* Choix Utilisateur / Administrateur */
+.neo-seg { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; padding: .35rem; border-radius: 1.3rem;
+  background: rgba(255,255,255,.6); box-shadow: inset 0 2px 6px rgba(120,100,20,.14), 0 1px 0 rgba(255,255,255,.8); }
+.dark .neo-seg { background: rgba(38,38,38,.85); box-shadow: inset 0 2px 8px rgba(0,0,0,.55); }
+.neo-seg button { display: flex; align-items: center; justify-content: center; gap: .5rem; height: 2.9rem; border-radius: 1rem;
+  font-weight: 700; color: rgb(var(--muted)); transition: background .15s, color .15s; }
+.neo-seg button:hover { color: rgb(var(--ink)); }
+.neo-seg button[aria-selected="true"] { color: #333; background: linear-gradient(180deg, #ffd958, #ffc926);
+  box-shadow: 0 6px 14px rgba(242,180,0,.4), inset 0 1px 0 rgba(255,255,255,.6); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

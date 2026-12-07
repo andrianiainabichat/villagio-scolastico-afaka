@@ -1,0 +1,27 @@
+# Blueprint Render (optionnel) — backend Node.js. La base PostgreSQL est externe (Neon, Supabase, Render...).
+services:
+  - type: web
+    name: afaka-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    preDeployCommand: npm run setup
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_SSL
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
