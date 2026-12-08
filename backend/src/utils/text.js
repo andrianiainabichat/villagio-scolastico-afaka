@@ -51,8 +51,14 @@ export function parseDate(value) {
   return null;
 }
 
+/** Date du jour (AAAA-MM-JJ) dans le fuseau de l'association (APP_TIMEZONE), pas celui du serveur. */
 export function todayISO(now = new Date()) {
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const tz = process.env.APP_TIMEZONE || 'Indian/Antananarivo';
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  } catch {
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
 }
 
 export function daysBetween(fromISO, toISO) {

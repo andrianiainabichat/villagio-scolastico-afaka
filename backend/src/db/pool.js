@@ -9,9 +9,11 @@ pg.types.setTypeParser(1082, (v) => v);
 export const pool = new pg.Pool({
   connectionString: env.databaseUrl,
   ssl: env.dbSsl ? { rejectUnauthorized: false } : false,
-  max: 10,
-  idleTimeoutMillis: 30000,
+  // En serverless (Vercel), chaque instance garde peu de connexions : utilisez l'adresse « pooler » de votre base.
+  max: Number(process.env.DB_POOL_MAX || (process.env.VERCEL ? 3 : 10)),
+  idleTimeoutMillis: process.env.VERCEL ? 10000 : 30000,
 });
+pool.on('error', (err) => console.error('Connexion PostgreSQL inactive interrompue :', err.message));
 
 export const query = (text, params) => pool.query(text, params);
 

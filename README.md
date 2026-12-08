@@ -100,11 +100,11 @@ Ils couvrent : connexion/déconnexion, rôles et permissions, inscription/valida
 
 ## 5. Déploiement
 
-Voir **[docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)** : PostgreSQL distant, backend Node (Render/Railway/…), frontend sur Vercel, variables d'environnement, CORS, limites des offres gratuites.
+Voir **[docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)** : déploiement 100 % Vercel (API en fonction serverless + site) avec une base PostgreSQL distante (Neon), variables d'environnement, CORS, limites des offres gratuites. Un hébergeur Node classique reste possible.
 
 Résumé :
 1. Créez une base PostgreSQL distante et copiez son `DATABASE_URL`.
-2. Déployez `backend/` (build `npm install`, démarrage `npm start`, commande de migration `npm run setup`) avec les variables de `backend/.env.example`.
+2. Créez les tables depuis votre PC (`npm run setup` avec l'adresse de la base), puis déployez `backend/` sur Vercel (Root Directory `backend`) avec les variables de `backend/.env.example`.
 3. Déployez `frontend/` sur Vercel avec `VITE_API_URL=https://<url-publique-de-l-api>` puis ajoutez l'URL Vercel dans `CORS_ORIGINS` du backend.
 
 ## 6. Mise à jour d'une installation existante

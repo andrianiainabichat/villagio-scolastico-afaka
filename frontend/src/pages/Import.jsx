@@ -91,7 +91,7 @@ export default function ImportPage() {
             onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); upload(e.dataTransfer.files?.[0]); }}>
             <FileUp className="h-10 w-10 text-muted" />
             <p className="font-medium">Glissez un fichier ici ou choisissez-le</p>
-            <p className="text-sm text-muted">Formats : .xlsx, .csv, .pdf — 5 Mo maximum. Les documents scannés (images) ne sont pas lus : OCR non pris en charge.</p>
+            <p className="text-sm text-muted">Formats : .xlsx, .csv, .pdf — 4 Mo maximum. Les documents scannés (images) ne sont pas lus : OCR non pris en charge.</p>
             <input ref={fileRef} type="file" accept=".xlsx,.csv,.pdf" className="hidden" id="file" onChange={(e) => upload(e.target.files?.[0])} />
             <button className="btn-primary" disabled={busy} onClick={() => fileRef.current?.click()}>{busy ? <Spinner /> : <Upload className="h-4 w-4" />}Choisir un fichier</button>
           </div>

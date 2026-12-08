@@ -23,7 +23,7 @@ export const env = {
     .map((s) => s.trim())
     .filter(Boolean),
   trustProxy: process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : 0,
-  maxUploadMb: Number(process.env.MAX_UPLOAD_MB || 5),
+  maxUploadMb: Number(process.env.MAX_UPLOAD_MB || 4),
 };
 
 if (env.jwtSecret.length < 32) {
