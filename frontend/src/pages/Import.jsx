@@ -80,7 +80,7 @@ export default function ImportPage() {
 
   return (
     <>
-      <PageHeader title="Importation intelligente" subtitle="Excel (.xlsx), CSV ou PDF avec texte. Les colonnes sont reconnues automatiquement ; rien n’est enregistré avant votre validation." />
+      <PageHeader title="Importation de document" subtitle="Excel (.xlsx), CSV ou PDF avec texte. Les colonnes sont reconnues automatiquement ; rien n’est enregistré avant votre validation." />
       <Stepper step={step} />
       <Confirm open={!!del} danger title="Supprimer cette importation de l’historique ?" message={`« ${del?.filename} » : seule la ligne d’historique est supprimée. Les produits et mouvements déjà enregistrés par cette importation sont conservés.`} confirmLabel="Supprimer" onConfirm={removeImport} onClose={() => setDel(null)} />
       <ErrorBox message={err} />

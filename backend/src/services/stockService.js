@@ -6,8 +6,9 @@ import { refreshAlerts } from './alertService.js';
  * delta > 0 : ajoute ; delta < 0 : retire. Refuse tout stock négatif.
  */
 export async function applyMovement(client, m) {
-  const { type, productId, sectorId, delta, userId } = m;
-  if (!delta) throw new HttpError(400, 'La quantité doit être différente de zéro.');
+  const { type, productId, sectorId, userId } = m;
+  const delta = Math.round(Number(m.delta) * 1000) / 1000; // la base stocke 3 décimales
+  if (!delta) throw new HttpError(400, 'La quantité doit être d’au moins 0,001.');
 
   const prod = await client.query('SELECT name, is_active FROM products WHERE id = $1', [productId]);
   if (!prod.rows[0]) throw new HttpError(404, 'Produit introuvable.');

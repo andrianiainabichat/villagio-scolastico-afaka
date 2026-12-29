@@ -2,6 +2,7 @@ import { query } from '../db/pool.js';
 import { cleanText, normalizeText, parseDate, parseNumber, todayISO } from '../utils/text.js';
 import { parseMovementType } from '../utils/columns.js';
 import { applyMovement } from './stockService.js';
+import { HttpError, describeDbError } from '../utils/errors.js';
 import { refreshAlerts } from './alertService.js';
 
 /** Analyse (lecture seule) : classe chaque ligne. Réutilisée à l'enregistrement : le serveur ne fait jamais confiance au client. */
@@ -25,7 +26,8 @@ export async function analyzeRows({ payload, mapping, sectorId, nature }, client
 
     const qtyRaw = cell('quantity');
     const qtyEmpty = String(qtyRaw).trim() === '';
-    const qty = qtyEmpty ? null : parseNumber(qtyRaw);
+    const rawQty = qtyEmpty ? null : parseNumber(qtyRaw);
+    const qty = rawQty === null ? null : Math.round(rawQty * 1000) / 1000; // la base stocke 3 décimales
 
     let movement = null;
     const typeRaw = cell('type');
@@ -38,7 +40,8 @@ export async function analyzeRows({ payload, mapping, sectorId, nature }, client
     if (movement) {
       if (qtyEmpty) errors.push('Quantité manquante');
       else if (qty === null) errors.push(`Quantité invalide : « ${cleanText(qtyRaw, 30)} »`);
-      else if (qty <= 0) errors.push('La quantité doit être supérieure à 0');
+      else if (qty <= 0) errors.push(rawQty > 0 ? 'Quantité trop petite (minimum 0,001)' : 'La quantité doit être supérieure à 0');
+      else if (qty > 99999999999) errors.push('Quantité trop grande');
     } else if (!qtyEmpty) {
       warnings.push('Quantité non enregistrée : aucun mouvement confirmé pour cette ligne');
     }
@@ -56,7 +59,8 @@ export async function analyzeRows({ payload, mapping, sectorId, nature }, client
     const thrRaw = cell('threshold');
     if (String(thrRaw).trim() !== '') {
       threshold = parseNumber(thrRaw);
-      if (threshold === null || threshold < 0) { warnings.push('Seuil invalide ignoré'); threshold = null; }
+      if (threshold !== null) threshold = Math.round(threshold * 1000) / 1000;
+      if (threshold === null || threshold < 0 || threshold > 99999999999) { warnings.push('Seuil invalide ignoré'); threshold = null; }
     }
 
     let supplierId = null;
@@ -119,8 +123,11 @@ export async function commitImport(client, { importId, filename, userId, sectorI
   const excluded = new Set(excludedLines);
   let created = 0; let updated = 0; let movements = 0; let processed = 0;
 
+  let current = null;
+  try {
   for (const r of analysis.rows) {
     if (!['new', 'existing'].includes(r.status) || excluded.has(r.line)) continue;
+    current = r;
     processed += 1;
     const catId = await categoryId(client, r.category);
     let productId = r.product_id;
@@ -159,6 +166,14 @@ export async function commitImport(client, { importId, filename, userId, sectorI
     } else {
       await refreshAlerts(client, productId, sectorId);
     }
+  }
+  } catch (e) {
+    // Indique la ligne du document à l'origine du refus
+    const where = current ? `Ligne ${current.line}${current.name ? ` (${current.name})` : ''} : ` : '';
+    if (e instanceof HttpError) throw new HttpError(e.status, `${where}${e.message}`, e.details);
+    const db = describeDbError(e);
+    if (db) throw new HttpError(409, `${where}${db}.`);
+    throw e;
   }
   const s = analysis.summary;
   return {

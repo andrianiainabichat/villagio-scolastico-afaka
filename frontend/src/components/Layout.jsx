@@ -60,8 +60,8 @@ export default function Layout() {
         <button className="rounded p-2 hover:bg-white/10 lg:hidden" onClick={() => setOpen(true)} aria-label="Ouvrir le menu"><Menu className="h-5 w-5" /></button>
         <img src="/logo.png" alt="" className="h-9 w-9 rounded-full bg-white p-0.5" />
         <div className="min-w-0 leading-tight">
-          <p className="truncate font-display text-xl font-bold text-accent">Villagio Scolastico AFAKA</p>
-          <p className="hidden truncate text-xs text-barink/70 sm:block">Gestion des stocks · Village Scolaire AFAKA</p>
+          <p className="truncate font-display text-xl font-bold text-accent">Village Scolaire AFAKA</p>
+          <p className="hidden truncate text-xs text-barink/70 sm:block"></p>
         </div>
         <div className="ml-auto flex items-center gap-1">
           <div className="mr-2 hidden text-right leading-tight sm:block">

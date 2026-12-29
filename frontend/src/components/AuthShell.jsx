@@ -17,8 +17,12 @@ export default function AuthShell({ children, footer }) {
         <div className="auth-tile grid h-36 w-36 place-items-center rounded-[2.4rem]">
           <img src="/logo.png" alt="Logo Associazione Mondobimbi ODV" className="h-28 w-28 object-contain" />
         </div>
-        <h1 className="mt-7 text-center font-display text-4xl font-bold tracking-[0.08em]" title="Villagio Scolastico AFAKA">VSA INVENTORY</h1>
-        <p className="mt-2 text-center text-xs font-semibold tracking-[0.22em] text-muted sm:text-sm">GESTION INTELLIGENTE DES STOCKS</p>
+         <h1
+          className="mt-7 text-center text-[2.1rem] font-black uppercase leading-[1.1] tracking-[0.06em] sm:text-[1.6rem]"
+          style={{ fontFamily: "'Montserrat', 'Saira Semi Condensed', system-ui, sans-serif", fontWeight: 700 }}
+        >
+          Village Scolaire <span className="text-accent drop-shadow-sm">AFAKA</span>
+        </h1>
         <div className="mt-8 w-full">{children}</div>
         <div className="mt-auto w-full pt-8">
           {footer}
